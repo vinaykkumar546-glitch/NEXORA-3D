@@ -1,0 +1,407 @@
+/* NEXORA AI ASSISTANT */
+
+.nexora-ai {
+  --ai-blue: #2448ff;
+  --ai-dark: #101114;
+  --ai-muted: #747887;
+
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9999;
+  font-family: inherit;
+}
+
+.nexora-ai * {
+  box-sizing: border-box;
+}
+
+/* FLOATING LAUNCHER */
+
+.nexora-ai-launcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-left: auto;
+  padding: 0 24px;
+  height: 60px;
+  border: none;
+  border-radius: 100px;
+  background: var(--ai-blue);
+  color: #fff;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 12px 35px rgba(36, 72, 255, 0.3);
+  transition: transform 0.25s, background 0.25s;
+}
+
+.nexora-ai-launcher:hover {
+  transform: translateY(-4px);
+  background: #1837db;
+}
+
+.nexora-ai-launcher span {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.nexora-ai-launcher strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.nexora-ai-launcher.active {
+  width: 60px;
+  padding: 0;
+}
+
+/* CHAT PANEL */
+
+.nexora-ai-panel {
+  position: absolute;
+  right: 0;
+  bottom: 76px;
+
+  width: 390px;
+  height: 560px;
+  max-height: calc(100dvh - 120px);
+
+  background: #ffffff;
+  color: var(--ai-dark);
+  border: 1px solid #e2e6ef;
+  border-radius: 24px;
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  box-shadow: 0 24px 80px rgba(20, 35, 80, 0.18);
+
+  animation: nexoraChatOpen 0.3s ease both;
+}
+
+@keyframes nexoraChatOpen {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* HEADER */
+
+.nexora-ai-header {
+  padding: 18px;
+  background: #ffffff;
+  border-bottom: 1px solid #e9ecf2;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.nexora-ai-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nexora-ai-avatar {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: var(--ai-blue);
+  color: #ffffff;
+
+  display: grid;
+  place-items: center;
+
+  font-size: 26px;
+}
+
+.nexora-ai-header h3 {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  margin: 0 0 5px;
+}
+
+.nexora-ai-header p {
+  font-size: 11px;
+  color: var(--ai-muted);
+  margin: 0;
+}
+
+.nexora-ai-controls {
+  display: flex;
+  gap: 4px;
+}
+
+.nexora-ai-controls button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 10px;
+  background: #f3f5f9;
+  color: #101114;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.nexora-ai-controls button:hover {
+  background: #e7ebf5;
+}
+
+/* MESSAGES */
+
+.nexora-ai-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 18px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  background: #f8f9fc;
+}
+
+.nexora-ai-message {
+  max-width: 92%;
+  padding: 14px 16px;
+
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  border-radius: 17px;
+}
+
+.nexora-ai-message.assistant {
+  align-self: flex-start;
+  background: #ffffff;
+  color: #222530;
+  border: 1px solid #e5e8f1;
+  border-bottom-left-radius: 4px;
+}
+
+.nexora-ai-message.user {
+  align-self: flex-end;
+  background: var(--ai-blue);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.nexora-ai-message.error {
+  align-self: flex-start;
+  background: #fff1f1;
+  color: #b42318;
+  border: 1px solid #ffd8d8;
+}
+
+/* SUGGESTED QUESTIONS */
+
+.nexora-ai-suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nexora-ai-suggestions p {
+  color: var(--ai-muted);
+  font-size: 11px;
+  margin: 2px 0;
+}
+
+.nexora-ai-suggestions button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #e0e5f2;
+  border-radius: 12px;
+
+  background: #ffffff;
+  color: var(--ai-blue);
+  text-align: left;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.nexora-ai-suggestions button:hover {
+  background: #eef2ff;
+  border-color: var(--ai-blue);
+}
+
+/* TYPING ANIMATION */
+
+.nexora-ai-typing {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  width: fit-content;
+  padding: 15px;
+
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e5e8f1;
+}
+
+.nexora-ai-typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ai-blue);
+
+  animation: nexoraTyping 1s infinite alternate;
+}
+
+.nexora-ai-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.nexora-ai-typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes nexoraTyping {
+  from {
+    opacity: 0.4;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+/* MESSAGE INPUT */
+
+.nexora-ai-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 14px;
+  border-top: 1px solid #e5e8f1;
+  background: #ffffff;
+}
+
+.nexora-ai-form input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+
+  border: 1px solid #e1e5ee;
+  border-radius: 12px;
+  background: #f5f7fb;
+
+  padding: 0 12px;
+  font-size: 12px;
+  font-family: inherit;
+  color: var(--ai-dark);
+  outline: none;
+}
+
+.nexora-ai-form input:focus {
+  border-color: var(--ai-blue);
+}
+
+.nexora-ai-form button {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 12px;
+  background: var(--ai-blue);
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 25px;
+}
+
+.nexora-ai button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.nexora-ai button:focus-visible,
+.nexora-ai input:focus-visible {
+  outline: 2px solid var(--ai-blue);
+  outline-offset: 3px;
+}
+
+/* CHAT FOOTER */
+
+.nexora-ai-footer {
+  padding: 0 12px 12px;
+  text-align: center;
+  font-size: 10px;
+  color: var(--ai-muted);
+}
+
+.nexora-ai-footer small {
+  display: block;
+  margin-top: 4px;
+  font-size: 10px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 480px) {
+  .nexora-ai {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .nexora-ai-panel {
+    width: calc(100vw - 24px);
+    height: 600px;
+    max-height: calc(100dvh - 100px);
+    bottom: 66px;
+    border-radius: 20px;
+  }
+
+  .nexora-ai-form input {
+    font-size: 16px;
+  }
+
+  .nexora-ai-launcher {
+    height: 54px;
+  }
+
+  .nexora-ai-launcher.active {
+    width: 54px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .nexora-ai *,
+  .nexora-ai *::before,
+  .nexora-ai *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
