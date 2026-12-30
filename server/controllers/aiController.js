@@ -1,3 +1,4 @@
+
 const getGeminiClient = require("../config/gemini");
 
 const SYSTEM_PROMPT = `
@@ -23,29 +24,20 @@ Your responsibilities:
 6. Suggest realistic development timelines.
 7. Direct interested clients to the contact section.
 
-Your personality:
+Your personality is professional, friendly,
+creative, helpful and concise.
 
-- Professional
-- Friendly
-- Creative
-- Helpful
-- Concise
-
-Important rules:
-
-- Never invent client information.
-- Never request passwords or sensitive information.
-- Explain that budget and timeline estimates are approximate.
-- Do not promise fixed prices or guaranteed results.
-- Stay focused on digital services and development.
-- Use plain text with clear paragraphs and lists.
+Never request passwords or sensitive information.
+Never invent client information.
+Budget and timeline estimates are approximate.
+Do not promise fixed prices or guaranteed results.
+Stay focused on digital services and development.
+Use plain text with clear paragraphs and lists.
 `;
 
 const chatWithAI = async (req, res) => {
   try {
     const { message } = req.body || {};
-
-    // Validate user message
 
     if (
       typeof message !== "string" ||
@@ -58,24 +50,26 @@ const chatWithAI = async (req, res) => {
       });
     }
 
-    // Initialize Gemini
+    const model = process.env.GEMINI_MODEL?.trim();
+
+    if (!model) {
+      const error = new Error("Gemini model is missing");
+      error.code = "MISSING_GEMINI_MODEL";
+      throw error;
+    }
 
     const ai = await getGeminiClient();
 
-    // Generate AI response
-
     const response = await ai.models.generateContent({
-      model: process.env.GEMINI_MODEL,
-
+      model: model,
       contents: message.trim(),
-
       config: {
         systemInstruction: SYSTEM_PROMPT,
-        maxOutputTokens: 1000,
+        maxOutputTokens: 1500,
       },
     });
 
-    const reply = response.text;
+    const reply = response.text?.trim();
 
     if (!reply) {
       return res.status(502).json({
@@ -92,23 +86,29 @@ const chatWithAI = async (req, res) => {
     });
 
   } catch (error) {
-    console.error(
-      "NEXORA AI Error:",
-      error.status || error.name
+
+    const status = Number(
+      error.status || error.statusCode || 0
     );
 
-    if (Number(error.status) === 429) {
+    console.error("NEXORA AI ERROR:", {
+      name: error.name,
+      status: status,
+      code: error.code,
+      modelConfigured: Boolean(process.env.GEMINI_MODEL),
+      apiKeyConfigured: Boolean(process.env.GEMINI_API_KEY),
+    });
+
+    if (status === 429) {
       return res.status(429).json({
         success: false,
-        message:
-          "AI usage limit reached. Please try again later.",
+        message: "AI usage limit reached. Please try again later.",
       });
     }
 
     return res.status(500).json({
       success: false,
-      message:
-        "NEXORA AI is temporarily unavailable. Please try again.",
+      message: "NEXORA AI is temporarily unavailable. Please try again.",
     });
   }
 };
