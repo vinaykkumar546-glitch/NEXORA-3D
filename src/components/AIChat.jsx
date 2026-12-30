@@ -73,7 +73,7 @@ export default function AIChat() {
     setLoading(true);
 
     try {
-      const response = await fetch(`${API_URL}/api/ai/chat`, {
+      const response = await fetch(API_URL, {
         method: "POST",
 
         headers: {
